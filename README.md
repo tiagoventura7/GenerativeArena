@@ -48,12 +48,6 @@ Descarrega o zip da tua plataforma em **Releases** (ou em **Actions → último 
 
 Reinicia o Resolume. Aparece em **Sources** como **GenerativeArena**. Não precisa do Visual C++ Redistributable (runtime estático).
 
-## Diferenças em relação ao VJLAB Generative
-
-- 39 motores em vez de 70 (mas com um grupo novo só de áudio).
-- Sem painel/browser com miniaturas — o FFGL não permite janelas próprias. Para favoritos, usa presets/clips do Resolume.
-- O que Surprise/Autopilot escolhem fica guardado dentro do plugin; os menus Engine/Palette do Resolume não mudam. Se mexeres num menu, a tua escolha passa a valer.
-
 ## Compilar
 
 CMake ≥ 3.20. O FFGL SDK é descarregado automaticamente.
