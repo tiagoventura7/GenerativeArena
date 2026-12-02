@@ -74,4 +74,5 @@ jobs:
           tag_name: ${{ steps.ver.outputs.tag }}
           target_commitish: ${{ github.sha }}
           name: GenerativeArena ${{ steps.ver.outputs.tag }}
+          body_path: docs/RELEASE_NOTES.md
           files: artifacts/**/*.zip
