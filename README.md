@@ -62,7 +62,7 @@ cmake -S . -B build -G Xcode -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
 cmake --build build --config Release        # → build/Release/GenerativeArena.bundle
 ```
 
-O GitHub Actions compila as duas versões em cada push; uma tag `v*` publica uma Release com os zips.
+O GitHub Actions compila as duas versões em cada push. Uma tag `v*`, ou um push para `main` com `[release]` na mensagem do commit (usa a versão do `CMakeLists.txt`), publica uma Release com os zips.
 
 ## Testar sem Resolume (Linux)
 
