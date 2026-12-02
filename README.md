@@ -1,0 +1,87 @@
+# GenerativeArena
+
+Source FFGL gratuita para **Resolume Arena / Avenue 7+** (Windows e macOS) que gera fundos em tempo real, sem loops de vídeo, e **reage às frequências e à dinâmica do áudio**.
+
+![motores](docs/engines.png)
+
+## O que tem
+
+- **39 motores** em 7 grupos: Organic (Mist, Aurora, Liquid, Nebula, Lava, Silk, Ocean), Geometric (Tunnel, Hex Grid, Rings, Polygons, Triangles, Starburst, Truchet), Light & Stage (Beams, Lasers, Strobe Bars, Scanner, Spotlights, Outlines), Patterns, Gradients, 3D (Synth Grid, Orbs, Cube Field, Warp Speed) e **Audio** (Spectrum Bars, Spectrum Ring, Spectrum Waves, Pulse Line, LED VU).
+- **14 paletas + Custom** (3 cores à escolha).
+- **Blend** de dois motores (Mix, Add, Screen, Multiply, Difference, Mask).
+- **Simetria**: Mirror H/V, Quad, Kaleido (2–24 fatias).
+- Coordenadas relativas à altura do frame: os motores ocupam ecrãs ultrawide inteiros (Outlines segue a forma do ecrã).
+- **Surprise**: muda motor, paleta, blend e simetria sem repetir combinações.
+- **Autopilot**: troca a cada 4/8/16/32 compassos (BPM do Resolume) ou **On Drop**, quando o áudio sai de um breakdown para um drop. Transição suave em batidas.
+- **Sync**: pulso em cada batida (BPM, kick do áudio ou ambos) + botão Pulse manual; opção de a velocidade seguir o BPM.
+
+![funções](docs/features.png)
+
+## Reação ao áudio
+
+O plugin recebe o FFT do Resolume e faz a sua própria análise:
+
+| Sinal | Como é calculado | O que controla (parâmetro) |
+|---|---|---|
+| **Bass** (< 160 Hz) | envelope com ganho automático | *Bass > Zoom* + reação própria do motor (tamanho de bolhas, ondas, esferas…) |
+| **Mid** (160 Hz – 2,5 kHz) | idem | *Mid > Speed* (acelera a animação) |
+| **High** (> 2,5 kHz) | idem | *High > Detail* (mais detalhe/brilho fino) |
+| **Level** | RMS total | *Level > Brightness* |
+| **Kick / Snare / Hat** | onsets por fluxo espectral com limiar adaptativo | *Kick > Flash*, *Kick > Color Jump*, pulso de batida, motores Strobe/Lasers/Voronoi |
+| **Dynamics** | volume dos últimos 0,4 s vs. últimos 10 s | *Dynamics > Intensity*: breakdowns mais calmos e escuros, drops mais rápidos e intensos; Autopilot *On Drop* |
+| **Tone** | centróide espectral | *Tone > Color* (som grave = um lado da paleta, brilhante = outro) |
+| **Espectro** | 24 bandas logarítmicas 30 Hz – 16 kHz | motores do grupo Audio, Rings, Starburst, Synth Grid |
+
+Ajuste geral: **Audio Reactivity** (mestre), **Input Gain**, **Auto Gain** (adapta-se ao volume da sala/mesa), **Smoothing**, **Beat Sensitivity**, **Engine Reaction**. Liga **Show Audio Meter** para ver espectro, Bass/Mid/High, Kick/Snare/Hat e Dynamics no canto do ecrã enquanto afinas.
+
+O Resolume envia o FFT ao plugin automaticamente (a análise de áudio que estiver configurada no Resolume, normalmente a entrada de áudio/composição). Se não reagir, confirma em *Preferences → Audio* qual é a entrada usada para a análise.
+
+## Instalar
+
+Descarrega o zip da tua plataforma em **Releases** (ou em **Actions → último build → Artifacts**).
+
+- **Windows:** copia `GenerativeArena.dll` para `Documentos\Resolume Arena\Extra Effects`.
+- **macOS:** copia `GenerativeArena.bundle` para `~/Documents/Resolume Arena/Extra Effects`. Se o macOS bloquear o plugin:
+  ```
+  xattr -dr com.apple.quarantine ~/Documents/Resolume\ Arena/Extra\ Effects/GenerativeArena.bundle
+  ```
+
+Reinicia o Resolume. Aparece em **Sources** como **GenerativeArena**. Não precisa do Visual C++ Redistributable (runtime estático).
+
+## Diferenças em relação ao VJLAB Generative
+
+- 39 motores em vez de 70 (mas com um grupo novo só de áudio).
+- Sem painel/browser com miniaturas — o FFGL não permite janelas próprias. Para favoritos, usa presets/clips do Resolume.
+- O que Surprise/Autopilot escolhem fica guardado dentro do plugin; os menus Engine/Palette do Resolume não mudam. Se mexeres num menu, a tua escolha passa a valer.
+
+## Compilar
+
+CMake ≥ 3.20. O FFGL SDK é descarregado automaticamente.
+
+```bash
+# Windows (Visual Studio 2022+)
+cmake -S . -B build -A x64
+cmake --build build --config Release        # → build/Release/GenerativeArena.dll
+
+# macOS (Universal)
+cmake -S . -B build -G Xcode -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
+cmake --build build --config Release        # → build/Release/GenerativeArena.bundle
+```
+
+O GitHub Actions compila as duas versões em cada push; uma tag `v*` publica uma Release com os zips.
+
+## Testar sem Resolume (Linux)
+
+`tests/testhost.c` é um host FFGL headless que envia FFT sintético (kick + hats a 120 BPM, breakdown, silêncio) e beat info:
+
+```bash
+sudo apt install libglew-dev libegl-dev
+cmake -S . -B build && cmake --build build
+cd tests && gcc testhost.c -O2 -o testhost -lGLEW -lEGL -lGL -ldl -lm
+GA_DEBUG=1 EGL_PLATFORM=surfaceless ./testhost ../build/libGenerativeArena.so 320 180 21 3 /tmp/o.rgba   # mostra KICK/HAT/DROP
+python3 render.py ../docs/engines.png ../docs/features.png
+```
+
+## Licença
+
+MIT. Usa o [FFGL SDK](https://github.com/resolume/ffgl) da Resolume.

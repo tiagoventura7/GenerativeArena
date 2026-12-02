@@ -1,0 +1,4 @@
+build/
+tests/testhost
+*.rgba
+.DS_Store
