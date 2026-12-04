@@ -2,7 +2,9 @@
 
 **[English](#english) · [Português](#português)**
 
-![engines](docs/engines.png)
+![GenerativeArena](docs/hero.png)
+
+![showreel](docs/showreel.gif)
 
 ## English
 
@@ -21,6 +23,8 @@ Free FFGL **source** plugin for **Resolume Arena / Avenue 7+** (Windows and macO
 
 ### Audio reactivity
 
+![audio reactive](docs/audio-reactive.gif)
+
 The plugin receives Resolume's FFT and runs its own analysis:
 
 | Signal | How it's computed | What it drives (parameter) |
@@ -34,7 +38,13 @@ The plugin receives Resolume's FFT and runs its own analysis:
 | **Tone** | spectral centroid | *Tone > Color* |
 | **Spectrum** | 24 log bands, 30 Hz – 16 kHz | Audio engines, Rings, Starburst, Synth Grid |
 
+![breakdown vs drop](docs/dynamics.png)
+
 Global controls: **Audio Reactivity** (master), **Input Gain**, **Auto Gain**, **Smoothing**, **Beat Sensitivity**, **Engine Reaction**. Turn on **Show Audio Meter** to see the spectrum, Bass/Mid/High, Kick/Snare/Hat and Dynamics in the corner of the output while you tune it.
+
+### All 39 engines
+
+![engines](docs/engines.png)
 
 ### Install
 
@@ -71,6 +81,8 @@ Source FFGL gratuita para **Resolume Arena / Avenue 7+** (Windows e macOS) que g
 
 ### Reação ao áudio
 
+![reação ao áudio](docs/audio-reactive.gif)
+
 O plugin recebe o FFT do Resolume e faz a sua própria análise:
 
 | Sinal | Como é calculado | O que controla (parâmetro) |
@@ -84,9 +96,15 @@ O plugin recebe o FFT do Resolume e faz a sua própria análise:
 | **Tone** | centróide espectral | *Tone > Color* (som grave = um lado da paleta, brilhante = outro) |
 | **Espectro** | 24 bandas logarítmicas 30 Hz – 16 kHz | motores do grupo Audio, Rings, Starburst, Synth Grid |
 
+![breakdown vs drop](docs/dynamics.png)
+
 Ajuste geral: **Audio Reactivity** (mestre), **Input Gain**, **Auto Gain** (adapta-se ao volume da sala/mesa), **Smoothing**, **Beat Sensitivity**, **Engine Reaction**. Liga **Show Audio Meter** para ver espectro, Bass/Mid/High, Kick/Snare/Hat e Dynamics no canto do ecrã enquanto afinas.
 
 O Resolume envia o FFT ao plugin automaticamente (a análise de áudio que estiver configurada no Resolume, normalmente a entrada de áudio/composição). Se não reagir, confirma em *Preferences → Audio* qual é a entrada usada para a análise.
+
+### Os 39 motores
+
+![motores](docs/engines.png)
 
 ### Instalar
 
@@ -123,6 +141,7 @@ O GitHub Actions compila as duas versões em cada push. Uma tag `v*`, ou um push
 ```bash
 sudo apt install libglew-dev libegl-dev
 cmake -S . -B build && cmake --build build
+# imagens e GIFs da descrição: cd tests && python3 make_media.py
 cd tests && gcc testhost.c -O2 -o testhost -lGLEW -lEGL -lGL -ldl -lm
 GA_DEBUG=1 EGL_PLATFORM=surfaceless ./testhost ../build/libGenerativeArena.so 320 180 21 3 /tmp/o.rgba   # mostra KICK/HAT/DROP
 python3 render.py ../docs/engines.png ../docs/features.png

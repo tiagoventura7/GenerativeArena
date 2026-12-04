@@ -749,7 +749,7 @@ vec3 scene( vec2 p )
 vec3 meter( vec2 uv, vec3 c )
 {
 	vec2 px = uv * resolution;
-	vec2 o  = vec2( 16.0 ), sz = vec2( 300.0, 90.0 );
+	vec2 o  = vec2( 0.015 * resolution.y ), sz = resolution.y * vec2( 0.42, 0.125 ); // escala com a resolução
 	vec2 q  = ( px - o ) / sz;
 	if( q.x < 0.0 || q.y < 0.0 || q.x > 1.0 || q.y > 1.0 ) return c;
 	c = mix( c, vec3( 0.0 ), 0.7 );

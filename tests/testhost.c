@@ -144,6 +144,20 @@ int main( int argc, char** argv )
 		FFMixed c; c.PointerValue = &pg;
 		if( pm( 17, c, inst ).UIntValue != 0 ) { fprintf( stderr, "process falhou\n" ); return 3; }
 		frames++;
+		// FRAME_DIR=pasta: grava um frame a cada 1/15 s (para GIFs de demonstração)
+		static double nextDump = 0.0;
+		static int dumpN = 0;
+		const char* fd = getenv( "FRAME_DIR" );
+		if( fd && t >= nextDump )
+		{
+			nextDump += 1.0 / 15.0;
+			unsigned char* buf = malloc( W * H * 4 );
+			glReadPixels( 0, 0, W, H, GL_RGBA, GL_UNSIGNED_BYTE, buf );
+			char path[ 512 ];
+			snprintf( path, sizeof path, "%s/%04d.rgba", fd, dumpN++ );
+			FILE* ff = fopen( path, "wb" ); fwrite( buf, 1, W * H * 4, ff ); fclose( ff );
+			free( buf );
+		}
 		usleep( 8000 );
 	}
 	glFinish();
